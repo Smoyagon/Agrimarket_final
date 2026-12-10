@@ -1,0 +1,612 @@
+/* Estilos del módulo consumidor, limitados a .vista-consumidor para no afectar el resto de la app. */
+.vista-consumidor{
+  --verde:#286343;          /* primario: botones, precios, íconos */
+  --verde-hover:#1f5035;
+  --crema:#F4F0E5;          /* fondo de página */
+  --blanco:#FFFFFF;
+  --texto:#26352B;          /* texto principal */
+  --texto-2:#5C6860;        /* texto secundario */
+  --verde-claro:#6D9563;    /* etiquetas / subtítulos */
+  --sup-1:#F9F8F5;          /* superficies de campos */
+  --sup-icono:#EAF2EC;      /* fondo de íconos */
+  --borde:#D6DDD5;
+  --gris-badge:#6B7280;
+  --error:#C0392B;          /* rojo del botón Eliminar (aprox.) */
+  --error-fondo:#FDEEEC;
+  --radio-card:20px; --radio-ctrl:10px;
+  --sombra:0 4px 20px rgba(38,53,43,.08);
+}
+
+.vista-consumidor, .vista-consumidor *{box-sizing:border-box;margin:0} /*SELECTOR UNIVERSAL Y RESET*/
+
+/*ESTILOS BASE Y TIPOGRAFÍA */
+.vista-consumidor {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--texto);
+  background-color: var(--crema);
+  min-height: 100vh;
+  font-size: 14px;
+}
+.vista-consumidor h1, .vista-consumidor h2, .vista-consumidor h3, .vista-consumidor .brand {
+  font-family: 'Poppins', 'Inter', sans-serif;
+}
+.vista-consumidor a {
+  color: inherit;
+  text-decoration: none;
+}
+.vista-consumidor :focus-visible {
+  outline: 3px solid #8FBF9F;
+  outline-offset: 2px;
+}
+
+/*CONTENEDOR PRINCIPAL */
+.vista-consumidor .contenedor {
+  max-width: 1328px;
+  margin: 0 auto;
+  padding: 36px 24px 64px;
+}
+
+/*BARRA DE NAVEGACIÓN */
+.vista-consumidor .nav {
+  height: 72px;
+  background: var(--blanco);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  box-shadow: 0 1px 6px rgba(38,53,43,.08);
+}
+.vista-consumidor .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--verde);
+}
+.vista-consumidor .brand img {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+.vista-consumidor .nav ul {
+  display: flex;
+  gap: 32px;
+  list-style: none;
+  font-weight: 500;
+  color: var(--verde);
+}
+.vista-consumidor .nav a:hover {
+  text-decoration: underline;
+}
+
+/*BOTONES */
+.vista-consumidor .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radio-ctrl);
+  font: 600 14px 'Inter', sans-serif;
+  border: 1.5px solid var(--verde);
+  cursor: pointer;
+}
+.vista-consumidor .btn-primario {
+  background: var(--verde);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(40,99,67,.25);
+}
+.vista-consumidor .btn-primario:hover {
+  background: var(--verde-hover);
+}
+.vista-consumidor .btn-secundario {
+  background: #fff;
+  color: var(--verde);
+}
+.vista-consumidor .btn-peligro {
+  background: var(--error-fondo);
+  color: var(--error);
+  border-color: #F1B8B1;
+}
+.vista-consumidor .btn-sm {
+  height: 36px;
+  padding: 0 14px;
+  font-weight: 500;
+}
+.vista-consumidor .btn-bloque {
+  width: 100%;
+}
+
+/* ---------- Login ---------- */
+.vista-consumidor .centro{display:flex;justify-content:center;padding:160px 16px}
+.vista-consumidor .login{width:500px;max-width:100%;background:#fff;border-radius:var(--radio-card);padding:32px 20px 28px;box-shadow:var(--sombra);text-align:center}
+.vista-consumidor .login .logo{width:40px;height:40px;border-radius:10px;margin-bottom:14px}
+.vista-consumidor .login h1{font-size:28px;font-weight:600}
+.vista-consumidor .login .sub{color:var(--texto-2);margin:10px 0 28px}
+.vista-consumidor .campo{text-align:left;margin-bottom:18px}
+.vista-consumidor .campo .fila{display:flex;justify-content:space-between;align-items:baseline}
+.vista-consumidor .campo label{font-size:13px;font-weight:500;display:block;margin-bottom:8px}
+.vista-consumidor .campo a{font-size:13px;color:var(--verde);text-decoration:underline}
+.vista-consumidor .input{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px;background:#fff;border:1.5px solid var(--borde);border-radius:var(--radio-ctrl);color:var(--texto-2)}
+.vista-consumidor .input svg{flex:none;color:var(--verde)}
+.vista-consumidor .input input{flex:1;border:0;outline:0;font:15px 'Inter',sans-serif;background:transparent;color:var(--texto)}
+.vista-consumidor .input:focus-within{border-color:var(--verde);box-shadow:0 0 0 3px rgba(40,99,67,.15)}
+.vista-consumidor .separador{display:flex;align-items:center;gap:14px;color:var(--texto-2);margin:18px 0 12px;font-size:12px}
+.vista-consumidor .separador::before,.vista-consumidor .separador::after{content:"";flex:1;height:1px;background:var(--borde)}
+.vista-consumidor .pie-login{color:var(--texto-2)}
+.vista-consumidor .pie-login a{color:var(--verde);font-weight:600;text-decoration:underline}
+
+/* ---------- Mis productos ---------- */
+.vista-consumidor .contenedor{max-width:1328px;margin:0 auto;padding:36px 24px 64px}
+.vista-consumidor .saludo small{display:block;letter-spacing:.08em;text-transform:uppercase;color:var(--verde-claro);font-size:12px;margin-bottom:6px}
+.vista-consumidor .saludo h1{font-size:32px;font-weight:600;padding-bottom:22px;border-bottom:1px solid var(--borde)}
+.vista-consumidor .resumen{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:32px 0 40px}
+.vista-consumidor .res{background:#fff;border-radius:var(--radio-card);padding:24px;box-shadow:var(--sombra)}
+.vista-consumidor .res .cab{display:flex;align-items:center;gap:12px;color:var(--texto-2);font-size:13px}
+.vista-consumidor .ico{width:40px;height:40px;border-radius:10px;background:var(--sup-icono);display:grid;place-items:center;color:var(--verde)}
+.vista-consumidor .res strong{display:block;font:700 40px 'Poppins',sans-serif;color:var(--verde);margin-top:14px}
+.vista-consumidor .titulo-seccion{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
+.vista-consumidor .titulo-seccion h2{font-size:20px;font-weight:600}
+.vista-consumidor .titulo-seccion p{color:var(--texto-2);font-size:13px;margin-top:4px}
+.vista-consumidor .grilla{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.vista-consumidor .prod{background:#fff;border-radius:var(--radio-card);overflow:hidden;box-shadow:var(--sombra)}
+.vista-consumidor .prod .foto{position:relative;height:220px;background-size:cover;background-position:center}
+.vista-consumidor .badge{position:absolute;left:14px;top:14px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;color:#fff;font-size:12px;font-weight:600}
+.vista-consumidor .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#B7D8C2}
+.vista-consumidor .badge.activo{background:var(--verde)}
+.vista-consumidor .badge.inactivo{background:var(--gris-badge)}
+.vista-consumidor .prod .cuerpo{padding:22px 24px 20px}
+.vista-consumidor .prod .linea{display:flex;justify-content:space-between;align-items:flex-start}
+.vista-consumidor .prod h3{font-size:20px;font-weight:600}
+.vista-consumidor .prod .disp{color:var(--texto-2);font-size:13px;margin-top:6px}
+.vista-consumidor .precio{text-align:right;font:700 24px 'Poppins',sans-serif;color:var(--verde)}
+.vista-consumidor .precio small{display:block;font:400 12px 'Inter',sans-serif;color:var(--texto-2)}
+.vista-consumidor .prod .acciones{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:18px;border-top:1px solid #EEF0EC}
+.vista-consumidor .toggle{display:flex;align-items:center;gap:12px;font-size:13px}
+.vista-consumidor .toggle button{width:38px;height:22px;border-radius:999px;border:0;background:#CBD5CE;position:relative;cursor:pointer}
+.vista-consumidor .toggle button::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s}
+.vista-consumidor .toggle button[aria-checked="true"]{background:var(--verde)}
+.vista-consumidor .toggle button[aria-checked="true"]::after{left:18px}
+.vista-consumidor .prod.off .precio,.vista-consumidor .prod.off h3{opacity:.8}
+.vista-consumidor .prod .btns{display:flex;gap:10px}
+.vista-consumidor .prod.off .btn-secundario{color:var(--texto-2);border-color:var(--borde)}
+/*FOOTER*/
+.vista-consumidor footer{text-align:center;color:var(--verde-claro);padding:20px;font-size:13px;background:#fff}
+
+@media (max-width:900px){
+  .vista-consumidor .resumen,.vista-consumidor .grilla{grid-template-columns:1fr}
+  .vista-consumidor .centro{padding:64px 16px}
+}
+
+@media (max-width:600px){
+  .vista-consumidor .nav{height:auto;flex-wrap:wrap;padding:12px 16px;gap:6px 16px}
+  .vista-consumidor .brand{font-size:18px}.vista-consumidor .brand img{width:30px;height:30px}
+  .vista-consumidor .nav ul{gap:16px;font-size:13px}
+  .vista-consumidor .contenedor{padding:24px 16px 48px}
+}
+
+
+/*CATÁLOGO DEL CONSUMIDOR*/
+
+.vista-consumidor .catalogo {
+  max-width: 1328px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+/* Buscador y filtros */
+
+.vista-consumidor .catalogo-filtros {
+  background: var(--crema);
+  padding: 18px;
+  border-radius: var(--radio-ctrl);
+  margin-bottom: 24px;
+}
+
+.vista-consumidor .catalogo-busqueda {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 14px;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-ctrl);
+  margin-bottom: 16px;
+}
+
+.vista-consumidor .catalogo-busqueda input {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font: 14px 'Inter', sans-serif;
+  color: var(--texto);
+}
+
+.vista-consumidor .catalogo-categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vista-consumidor .filtro-chip {
+  padding: 7px 15px;
+  border: 1px solid var(--verde);
+  border-radius: 999px;
+  background: var(--blanco);
+  color: var(--verde);
+  font: 500 12px 'Inter', sans-serif;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.vista-consumidor .filtro-chip:hover,
+.vista-consumidor .filtro-chip.activo {
+  background: var(--verde);
+  color: var(--blanco);
+}
+
+/* Grilla de productos */
+
+.vista-consumidor .catalogo-grilla {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 22px;
+}
+
+/* Tarjeta individual */
+
+.vista-consumidor .producto-card {
+  position: relative;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-ctrl);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: transform .25s, box-shadow .25s;
+  cursor: pointer;
+}
+
+.vista-consumidor .producto-card:hover,
+.vista-consumidor .producto-card:focus-within {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(38,53,43,.15);
+}
+
+.vista-consumidor .producto-card .producto-foto {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  display: block;
+}
+
+.vista-consumidor .producto-card .producto-info {
+  padding: 14px;
+}
+
+.vista-consumidor .producto-card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.vista-consumidor .producto-card .producto-precio {
+  color: var(--verde);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.vista-consumidor .producto-card .producto-unidad {
+  color: var(--texto-2);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+/* Información adicional al pasar el cursor */
+
+.vista-consumidor .producto-extra {
+  position: absolute;
+  inset: 0;
+  background: rgba(31, 80, 53, .95);
+  color: white;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s, visibility .25s;
+}
+
+.vista-consumidor .producto-card:hover .producto-extra,
+.vista-consumidor .producto-card:focus-within .producto-extra {
+  opacity: 1;
+  visibility: visible;
+}
+
+.vista-consumidor .producto-extra h3 {
+  font-size: 18px;
+}
+
+.vista-consumidor .producto-extra p {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vista-consumidor .producto-extra .btn {
+  background: white;
+  color: var(--verde);
+  border-color: white;
+  margin-top: 8px;
+}
+
+/* Estado sin resultados */
+
+.vista-consumidor .catalogo-vacio {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 50px 20px;
+  color: var(--texto-2);
+}
+
+/*DETALLE DEL PRODUCTO*/
+
+.vista-consumidor .detalle-producto {
+  max-width: 1200px;
+  margin: 32px auto;
+  padding: 28px;
+  background: var(--crema);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  border: 1px solid var(--borde);
+}
+
+.vista-consumidor .detalle-foto {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-radius: var(--radio-ctrl);
+}
+
+.vista-consumidor .detalle-info h1 {
+  color: var(--verde);
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.vista-consumidor .detalle-info .precio {
+  text-align: left;
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+
+.vista-consumidor .detalle-disponible {
+  color: var(--texto-2);
+  font-size: 13px;
+  margin-bottom: 18px;
+}
+
+.vista-consumidor .detalle-productor {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-ctrl);
+  padding: 18px;
+  margin: 20px 0;
+}
+
+.vista-consumidor .detalle-productor p {
+  font-size: 13px;
+  margin: 9px 0;
+}
+
+.vista-consumidor .detalle-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.vista-consumidor .detalle-cantidad input {
+  width: 65px;
+  height: 36px;
+  text-align: center;
+  border: 1px solid var(--borde);
+  border-radius: 7px;
+}
+
+/* Adaptabilidad */
+
+@media (max-width: 1000px) {
+  .vista-consumidor .catalogo-grilla {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .vista-consumidor .detalle-producto {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 700px) {
+  .vista-consumidor .catalogo-grilla {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .vista-consumidor .detalle-producto {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+
+  .vista-consumidor .detalle-foto {
+    height: 300px;
+  }
+}
+
+@media (max-width: 450px) {
+  .vista-consumidor .catalogo-grilla {
+    grid-template-columns: 1fr;
+  }
+
+  .vista-consumidor .catalogo {
+    padding: 16px;
+  }
+}
+/* =========================================
+   ESTADOS DE LAS SOLICITUDES
+========================================= */
+.vista-consumidor .solicitud-estado {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  white-space: nowrap;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.vista-consumidor .estado-pendiente { background: #F8F0DF; color: #805B19; }
+.vista-consumidor .estado-aceptada { background: #E5F1E9; color: #286343; }
+.vista-consumidor .estado-rechazada { background: #FDEEEC; color: #A93226; }
+.vista-consumidor .estado-cerrada { background: #E9ECEF; color: #59636E; }
+
+/* =========================================
+   SOLICITUD ENVIADA
+========================================= */
+.vista-consumidor .solicitud-exito {
+  min-height: calc(100vh - 72px);
+  background: var(--crema);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 105px 20px 60px;
+  text-align: center;
+}
+.vista-consumidor .exito-icono {
+  width: 66px; height: 66px;
+  border: 2px solid var(--verde);
+  border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--verde);
+  margin-bottom: 18px;
+}
+.vista-consumidor .exito-icono svg { width: 28px; height: 28px; }
+.vista-consumidor .solicitud-exito h1 { font-size: 26px; font-weight: 700; color: var(--texto); margin-bottom: 8px; }
+.vista-consumidor .exito-subtitulo { color: var(--texto-2); font-size: 13px; margin-bottom: 30px; }
+.vista-consumidor .resumen-solicitud {
+  width: 100%; max-width: 540px;
+  background: var(--blanco);
+  border-radius: 14px;
+  padding: 20px 24px;
+  box-shadow: var(--sombra);
+  text-align: left;
+  margin-bottom: 28px;
+}
+.vista-consumidor .resumen-fila {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding: 11px 0;
+  border-bottom: 1px solid #EEF0EC;
+  font-size: 13px;
+}
+.vista-consumidor .resumen-fila:last-child { border-bottom: none; padding-bottom: 0; }
+.vista-consumidor .resumen-fila strong { font-weight: 600; color: var(--texto); }
+.vista-consumidor .resumen-fila span { color: var(--texto-2); text-align: right; }
+.vista-consumidor .exito-acciones {
+  width: 100%; max-width: 1000px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.vista-consumidor .exito-acciones .btn { width: 100%; height: 46px; font-size: 13px; }
+
+/*MIS SOLICITUDES*/
+.vista-consumidor .mis-solicitudes { max-width: 1100px; margin: 0 auto; padding: 36px 24px 64px; }
+.vista-consumidor .mis-solicitudes h1 { text-align: center; font-size: 28px; font-weight: 700; margin-bottom: 34px; color: var(--texto); }
+.vista-consumidor .solicitudes-lista {
+  width: 100%; max-width: 810px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 16px;
+}
+.vista-consumidor .solicitud-card {
+  background: var(--blanco);
+  border-radius: 14px; box-shadow: var(--sombra);
+  overflow: hidden; transition: box-shadow .2s;
+}
+.vista-consumidor .solicitud-card:hover { box-shadow: 0 6px 22px rgba(38,53,43,.13); }
+.vista-consumidor .solicitud-resumen { display: flex; align-items: center; min-height: 82px; gap: 14px; }
+.vista-consumidor .solicitud-foto { width: 108px; height: 82px; object-fit: cover; flex-shrink: 0; }
+.vista-consumidor .solicitud-datos { flex: 1; min-width: 0; padding: 10px 0; }
+.vista-consumidor .solicitud-datos h3 { font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 600; color: var(--texto); margin-bottom: 7px; }
+.vista-consumidor .solicitud-fecha { display: flex; align-items: center; gap: 6px; color: var(--texto-2); font-size: 11px; }
+.vista-consumidor .solicitud-fecha svg { width: 13px; height: 13px; color: var(--verde); }
+.vista-consumidor .solicitud-lateral {
+  align-self: stretch; display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-end; gap: 9px; padding: 10px 16px; flex-shrink: 0;
+}
+.vista-consumidor .solicitud-lateral button {
+  border: none; background: transparent; color: var(--verde);
+  font: 500 11px 'Inter', sans-serif; text-decoration: underline; cursor: pointer;
+}
+.vista-consumidor .solicitud-lateral button:hover { color: var(--verde-hover); }
+.vista-consumidor .solicitud-detalle {
+  border-top: 1px solid #EEF0EC; padding: 18px 22px; background: #FCFBF8;
+  animation: aparecer-detalle .2s ease;
+}
+@keyframes aparecer-detalle {
+  from { opacity: 0; transform: translateY(-5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.vista-consumidor .solicitud-detalle h4 { font-size: 13px; margin-bottom: 12px; color: var(--verde); }
+.vista-consumidor .solicitud-detalle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; }
+.vista-consumidor .solicitud-detalle-item { display: flex; flex-direction: column; gap: 4px; }
+.vista-consumidor .solicitud-detalle-item small { color: var(--texto-2); font-size: 11px; }
+.vista-consumidor .solicitud-detalle-item strong { font-size: 12px; font-weight: 600; color: var(--texto); }
+
+/*MI PERFIL*/
+.vista-consumidor .perfil-pagina {
+  max-width: 1328px; min-height: calc(100vh - 72px);
+  margin: 0 auto; padding: 24px 20px 50px; background: var(--crema);
+}
+.vista-consumidor .perfil-pagina > h1 { font-size: 23px; font-weight: 600; color: var(--texto); margin-bottom: 10px; }
+.vista-consumidor .perfil-card {
+  width: 100%; max-width: 720px; margin: 0 auto;
+  padding: 24px 30px 26px; background: var(--blanco);
+  border-radius: 18px; box-shadow: var(--sombra);
+}
+.vista-consumidor .perfil-foto-contenedor { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
+.vista-consumidor .perfil-foto {
+  width: 88px; height: 88px; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--borde); background: var(--sup-1);
+}
+.vista-consumidor .perfil-cambiar-foto {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 9px;
+  color: var(--verde); font-size: 12px; font-weight: 600; cursor: pointer;
+}
+.vista-consumidor .perfil-input-foto { display: none; }
+.vista-consumidor .perfil-formulario { display: flex; flex-direction: column; gap: 12px; }
+.vista-consumidor .perfil-campo { display: flex; flex-direction: column; gap: 6px; }
+.vista-consumidor .perfil-campo label { color: var(--texto); font-size: 12px; font-weight: 600; }
+.vista-consumidor .perfil-campo input, .vista-consumidor .perfil-campo textarea {
+  width: 100%; min-height: 40px; padding: 10px 12px;
+  border: 1px solid var(--borde); border-radius: 8px;
+  background: var(--blanco); color: var(--texto); font: 13px 'Inter', sans-serif; outline: none;
+}
+.vista-consumidor .perfil-campo input:focus, .vista-consumidor .perfil-campo textarea:focus {
+  border-color: var(--verde); box-shadow: 0 0 0 3px rgba(40,99,67,.10);
+}
+.vista-consumidor .perfil-campo textarea { min-height: 76px; resize: vertical; line-height: 1.5; }
+.vista-consumidor .perfil-tipo { margin-top: 2px; }
+.vista-consumidor .perfil-tipo > p { font-size: 13px; font-weight: 600; margin-bottom: 9px; color: var(--texto); }
+.vista-consumidor .perfil-opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vista-consumidor .perfil-opcion {
+  display: flex; align-items: center; gap: 8px; padding: 10px;
+  border: 1px solid var(--borde); border-radius: 9px; cursor: pointer; font-size: 12px; transition: .2s;
+}
+.vista-consumidor .perfil-opcion:has(input:checked) {
+  border-color: var(--verde); background: var(--sup-icono); color: var(--verde);
+}
+.vista-consumidor .perfil-opcion input { accent-color: var(--verde); cursor: pointer; }
+.vista-consumidor .perfil-acciones { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
+.vista-consumidor .perfil-acciones .btn { min-width: 90px; height: 40px; font-size: 12px; }
+.vista-consumidor .perfil-mensaje { padding: 10px 12px; border-radius: 8px; background: var(--sup-icono); color: var(--verde); font-size: 12px; margin-bottom: 4px; }

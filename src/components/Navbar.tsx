@@ -19,7 +19,7 @@ export default function Navbar() {
   const navegar = useNavigate()
   const [menuAbierto, setMenuAbierto] = useState(false)
 
-  /** Enlaces visibles solo con sesión, según el rol del usuario. */
+  /** Enlaces según la sesión: el catálogo es público; el resto depende del rol. */
   const enlacesSesion = usuario
     ? [
         { texto: 'Catálogo', ruta: '/catalogo' },
@@ -28,6 +28,7 @@ export default function Navbar() {
           : { texto: 'Mis solicitudes', ruta: '/mis-solicitudes' },
       ]
     : []
+  const enlaceCatalogoPublico = { texto: 'Catálogo', ruta: '/catalogo' }
 
   const manejarCerrarSesion = () => {
     cerrarSesion()
@@ -93,6 +94,12 @@ export default function Navbar() {
             </>
           ) : (
             <>
+              <Link
+                to={enlaceCatalogoPublico.ruta}
+                className="text-sm font-medium text-agri-texto hover:text-agri-verde"
+              >
+                {enlaceCatalogoPublico.texto}
+              </Link>
               <Link
                 to="/login"
                 className="rounded-lg border border-agri-borde bg-agri-blanco px-4 py-1.5 text-sm font-semibold text-agri-texto transition-colors hover:bg-agri-verde-tenue"
@@ -167,6 +174,13 @@ export default function Navbar() {
             </div>
           ) : (
             <div className="flex flex-col gap-2">
+              <Link
+                to={enlaceCatalogoPublico.ruta}
+                className="rounded-lg px-2 py-2 text-sm font-medium text-agri-texto hover:bg-agri-verde-tenue"
+                onClick={() => setMenuAbierto(false)}
+              >
+                {enlaceCatalogoPublico.texto}
+              </Link>
               <Link
                 to="/login"
                 className="rounded-lg border border-agri-borde px-4 py-2 text-center text-sm font-semibold text-agri-texto"
