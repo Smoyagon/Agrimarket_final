@@ -5,10 +5,11 @@
  * - /          → Landing (pública)
  * - /login     → Login (pública)
  * - /registro  → Register (pública)
- * - /catalogo, /panel, /mis-solicitudes → privadas (requieren sesión);
- *   por ahora muestran un placeholder "Próximamente" porque las páginas
- *   reales las construyen otros módulos. Cuando lleguen, solo se cambia
- *   el import de cada ruta.
+ * - /catalogo        → catálogo del módulo consumidor (pública; para
+ *                        enviar una solicitud se pide iniciar sesión)
+ * - /mis-solicitudes  → solicitudes del consumidor (privada)
+ * - /panel            → privada; muestra "Próximamente" hasta que llegue
+ *                        el módulo del productor (solo se cambia el import)
  * - *          → redirige a /
  */
 
@@ -19,6 +20,7 @@ import Landing from './pages/Landing'
 import Login from './pages/Login'
 import Register from './pages/Register'
 import { useAuth } from './hooks/useAuth'
+import ConsumidorVista from './consumidor/ConsumidorVista'
 
 /**
  * Protege rutas privadas: si no hay sesión activa, redirige a /login.
@@ -42,7 +44,7 @@ function RutaPrivada({ children }: { children: ReactNode }) {
 
 /**
  * Placeholder temporal para los módulos que aún están en desarrollo
- * (catálogo, panel del productor y mis solicitudes).
+ * (por ahora, el panel del productor).
  */
 function Proximamente({ nombre }: { nombre: string }) {
   return (
@@ -69,11 +71,7 @@ export default function App() {
           <Route path="/registro" element={<Register />} />
           <Route
             path="/catalogo"
-            element={
-              <RutaPrivada>
-                <Proximamente nombre="Catálogo" />
-              </RutaPrivada>
-            }
+            element={<ConsumidorVista key="catalogo" vista="catalogo" />}
           />
           <Route
             path="/panel"
@@ -87,7 +85,7 @@ export default function App() {
             path="/mis-solicitudes"
             element={
               <RutaPrivada>
-                <Proximamente nombre="Mis solicitudes" />
+                <ConsumidorVista key="solicitudes" vista="solicitudes" />
               </RutaPrivada>
             }
           />
