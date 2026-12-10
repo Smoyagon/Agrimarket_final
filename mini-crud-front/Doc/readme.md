@@ -1,0 +1,1 @@
+//Actualmente, el MVP del consumidor utiliza localStorage para persistencia (Mock). La capa de servicios está estructurada para conectarse con la API real (Node.js) una vez el equipo de backend la despliegue.

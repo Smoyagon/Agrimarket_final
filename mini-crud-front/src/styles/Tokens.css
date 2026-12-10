@@ -1,0 +1,17 @@
+:root{
+  --verde:#286343;          /* primario: botones, precios, íconos */
+  --verde-hover:#1f5035;
+  --crema:#F4F0E5;          /* fondo de página */
+  --blanco:#FFFFFF;
+  --texto:#26352B;          /* texto principal */
+  --texto-2:#5C6860;        /* texto secundario */
+  --verde-claro:#6D9563;    /* etiquetas / subtítulos */
+  --sup-1:#F9F8F5;          /* superficies de campos */
+  --sup-icono:#EAF2EC;      /* fondo de íconos */
+  --borde:#D6DDD5;
+  --gris-badge:#6B7280;
+  --error:#C0392B;          /* rojo del botón Eliminar (aprox.) */
+  --error-fondo:#FDEEEC;
+  --radio-card:20px; --radio-ctrl:10px;
+  --sombra:0 4px 20px rgba(38,53,43,.08);
+}
