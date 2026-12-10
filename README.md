@@ -1,22 +1,20 @@
-# AgriMarket — Maqueta inicial (HTML y CSS)
+# Agrimarket_final
 
-Proyecto de la asignatura **Análisis y diseño de sistemas** (Ingeniería de Software, Corporación Universitaria Iberoamericana).
+Proyecto front-end con **React + TypeScript + Vite**.
 
-**Equipo:** Sergio Andrés Moya González  · Chesly Abby Serrano Castro · Sergio Arturo Peña Chaparro 
-**Docente:** Tatiana Lizbeth Cabrera Vargas
+## Comandos
 
-## Qué contiene
-Maqueta de dos pantallas del diseño de Figma:
-- `login.html` — Iniciar sesión
-- `mis-productos.html` — Panel del agricultor (Mis productos)
-- `index.html` — Página de entrada con enlaces a las pantallas
-- `styles.css` — Estilos (HTML semántico y CSS propio, sin frameworks)
-- `assets/` — Logo e imágenes
+- `npm install` — instalar dependencias
+- `npm run dev` — servidor de desarrollo (http://localhost:5173)
+- `npm run build` — compilar TypeScript y generar build de producción
+- `npm run preview` — vista previa del build
+- `npm test` — ejecutar tests con Vitest
+- `npm run lint` — linter con oxlint
 
-Tipografías: Poppins e Inter (Google Fonts). Diseño base a 1440 px.
+## Stack
 
-## Ver la maqueta
-Abrir `index.html` en el navegador.
-
-## Estado
-Primera entrega: solo maquetación estática.
+- React 19 + React DOM
+- Vite 8 con `@vitejs/plugin-react` (con React Compiler habilitado)
+- TypeScript
+- Vitest + Testing Library
+- oxlint
