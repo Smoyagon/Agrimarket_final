@@ -21,6 +21,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import { useAuth } from './hooks/useAuth'
 import ConsumidorVista from './consumidor/ConsumidorVista'
+import AgricultorVista from './agricultor/AgricultorVista'
 
 /**
  * Protege rutas privadas: si no hay sesión activa, redirige a /login.
@@ -77,7 +78,7 @@ export default function App() {
             path="/panel"
             element={
               <RutaPrivada>
-                <Proximamente nombre="Panel del productor" />
+                <AgricultorVista />
               </RutaPrivada>
             }
           />
