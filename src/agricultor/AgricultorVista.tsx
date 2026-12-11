@@ -6,6 +6,7 @@ import {
     obtenerProductosPorProductor,
     crearProducto,
     actualizarProducto,
+    eliminarProducto,
 } from '../services/storage'
 import type { Categoria, Unidad } from '../types'
 
@@ -52,6 +53,7 @@ export default function AgricultorVista() {
         })))
     }, [usuario])
     const [mostrarFormulario, setMostrarFormulario] = useState(false)
+    const [productoEditandoId, setProductoEditandoId] = useState<string | null>(null)
     const [nombre, setNombre] = useState('')
     const [categoria, setCategoria] = useState('Verduras')
     const [descripcion, setDescripcion] = useState('')
@@ -114,13 +116,40 @@ export default function AgricultorVista() {
         )
     }
 
+    function editarProducto(producto: ProductoAgricultor) {
+        setProductoEditandoId(producto.id)
+        setNombre(producto.nombre)
+        setDescripcion(producto.descripcion)
+        setCategoria(producto.categoria)
+        setPrecio(String(producto.precio))
+        setUnidad(producto.unidad)
+        setCantidad(String(producto.cantidad))
+        setImagen(producto.imagen)
+        setMostrarFormulario(true)
+    }
+
+    function eliminarProductoAgricultor(id: string) {
+        const confirmar = window.confirm(
+            '¿Estás seguro de que deseas eliminar este producto?'
+        )
+
+        if (!confirmar) return
+
+        const eliminado = eliminarProducto(id)
+
+        if (eliminado) {
+            setProductos((actuales) =>
+                actuales.filter((producto) => producto.id !== id)
+            )
+        }
+    }
+
     function publicarProducto(evento: FormEvent<HTMLFormElement>) {
         evento.preventDefault()
 
         if (!usuario) return
 
-        const nuevoProducto = crearProducto({
-            productorId: usuario.id,
+        const datos = {
             nombre,
             descripcion,
             categoria: categoria as Categoria,
@@ -128,24 +157,45 @@ export default function AgricultorVista() {
             unidad: unidad as Unidad,
             cantidad: Number(cantidad),
             imagen: imagen || 'https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=700&auto=format&fit=crop',
-            disponible: true,
-        })
+        }
 
-        setProductos((actuales) => [
-            ...actuales,
-            {
-                id: nuevoProducto.id,
-                nombre: nuevoProducto.nombre,
-                descripcion: nuevoProducto.descripcion,
-                categoria: nuevoProducto.categoria,
-                precio: nuevoProducto.precio,
-                unidad: nuevoProducto.unidad,
-                cantidad: nuevoProducto.cantidad,
-                imagen: nuevoProducto.imagen || '',
-                disponible: nuevoProducto.disponible,
-            },
-        ])
+        if (productoEditandoId) {
+            const productoActualizado = actualizarProducto(productoEditandoId, datos)
 
+            if (!productoActualizado) {
+                alert('No fue posible actualizar el producto.')
+                return
+            }
+
+            setProductos((actuales) =>
+                actuales.map((producto) =>
+                    producto.id === productoEditandoId
+                        ? {
+                            ...producto,
+                            ...datos,
+                            imagen: productoActualizado.imagen || '',
+                        }
+                        : producto
+                )
+            )
+        } else {
+            const nuevoProducto = crearProducto({
+                productorId: usuario.id,
+                ...datos,
+                imagen: datos.imagen,
+                disponible: true,
+            })
+
+            setProductos((actuales) => [
+                ...actuales,
+                {
+                    ...nuevoProducto,
+                    imagen: nuevoProducto.imagen || '',
+                },
+            ])
+        }
+
+        setProductoEditandoId(null)
         setNombre('')
         setDescripcion('')
         setPrecio('')
@@ -340,7 +390,7 @@ export default function AgricultorVista() {
                             className="mb-8 rounded-2xl border border-agri-borde bg-white p-6 shadow-sm"
                         >
                             <h3 className="mb-5 text-lg font-bold text-agri-texto">
-                                Nuevo producto
+                                {productoEditandoId ? 'Editar producto' : 'Nuevo producto'}
                             </h3>
 
                             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -449,7 +499,7 @@ export default function AgricultorVista() {
                                     type="submit"
                                     className="rounded-lg bg-agri-verde px-6 py-3 text-sm font-semibold text-white hover:bg-green-800"
                                 >
-                                    Guardar producto
+                                    {productoEditandoId ? 'Guardar cambios' : 'Guardar producto'}
                                 </button>
                             </div>
                         </form>
@@ -523,6 +573,20 @@ export default function AgricultorVista() {
                                             <span>
                                                 {producto.disponible ? 'Activo' : 'Inactivo'}
                                             </span>
+                                            <button
+                                                type="button"
+                                                onClick={() => editarProducto(producto)}
+                                                className="rounded-lg border border-agri-verde px-4 py-2 text-sm font-semibold text-agri-verde hover:bg-agri-verde hover:text-white"
+                                            >
+                                                Editar
+                                            </button>
+                                            <button
+                                                type="button"
+                                                onClick={() => eliminarProductoAgricultor(producto.id)}
+                                                className="rounded-lg border border-red-600 px-4 py-2 text-sm font-semibold text-red-600 hover:bg-red-600 hover:text-white"
+                                            >
+                                                Eliminar
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
