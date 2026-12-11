@@ -11,8 +11,7 @@ export interface Producto {
   ubicacion: string;
   disponible: string;
   imagen: string;
-  categoria: string;
-  comprador: string;
+  categoria: string; 
 }
 
 /** Lo que se puede modificar de un producto con un PATCH (por si el agricultor lo edita) */

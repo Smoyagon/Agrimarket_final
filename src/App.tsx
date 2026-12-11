@@ -43,23 +43,6 @@ function RutaPrivada({ children }: { children: ReactNode }) {
   return children
 }
 
-/**
- * Placeholder temporal para los módulos que aún están en desarrollo
- * (por ahora, el panel del productor).
- */
-function Proximamente({ nombre }: { nombre: string }) {
-  return (
-    <main className="flex min-h-[60vh] flex-col items-center justify-center px-4 pt-20 text-center">
-      <h1 className="font-display text-2xl font-bold text-agri-texto sm:text-3xl">
-        {nombre}
-      </h1>
-      <p className="mt-3 max-w-md text-sm text-agri-texto-suave sm:text-base">
-        Este módulo está en desarrollo. Muy pronto estará disponible.
-      </p>
-    </main>
-  )
-}
-
 export default function App() {
   return (
     <>

@@ -32,6 +32,8 @@ export interface User {
   telefono: string
   /** Ubicación del usuario (municipio, departamento). */
   ubicacion: string
+  /** Descripción personal del usuario (opcional). */
+  descripcion?: string
   /** Fecha de registro en formato ISO (ej. "2024-11-24T15:00:00.000Z"). */
   fechaRegistro: string
 }

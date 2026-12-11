@@ -103,7 +103,7 @@ export function getSesion(): UsuarioSesion | null {
 
 export function actualizarDatosPerfil(
   id: string,
-  cambios: Partial<Pick<User, 'nombre' | 'telefono' | 'ubicacion'>>
+  cambios: Partial<Pick<User, 'nombre' | 'telefono' | 'ubicacion' | 'descripcion'>>
 ): UsuarioSesion {
   const actualizado = actualizarUsuario(id, cambios)
 

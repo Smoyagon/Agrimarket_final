@@ -48,7 +48,7 @@ interface ContextoAuth {
    */
   registrarse: (datos: DatosRegistro) => UsuarioSesion
 
-  actualizarPerfil: (cambios: Partial<Pick<UsuarioSesion, 'nombre' | 'telefono' | 'ubicacion'>>) => UsuarioSesion
+  actualizarPerfil: (cambios: Partial<Pick<UsuarioSesion, 'nombre' | 'telefono' | 'ubicacion' | 'descripcion'>>) => UsuarioSesion
   /** Cierra la sesión y limpia el estado. */
   cerrarSesion: () => void
 }
@@ -85,7 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const actualizarPerfil = (
-    cambios: Partial<Pick<UsuarioSesion, 'nombre' | 'telefono' | 'ubicacion'>>
+    cambios: Partial<Pick<UsuarioSesion, 'nombre' | 'telefono' | 'ubicacion'| 'descripcion'>>
   ) => {
     if (!usuario) throw new Error('No hay una sesión activa.')
 

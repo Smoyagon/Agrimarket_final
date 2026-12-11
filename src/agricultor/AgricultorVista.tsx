@@ -1,10 +1,16 @@
 
-import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react'
 import { useAuth } from '../hooks/useAuth'
 import { useSolicitudes } from '../consumidor/hooks/useSolicitudes'
+import {
+    obtenerProductosPorProductor,
+    crearProducto,
+    actualizarProducto,
+} from '../services/storage'
+import type { Categoria, Unidad } from '../types'
 
 interface ProductoAgricultor {
-    id: number
+    id: string
     nombre: string
     descripcion: string
     categoria: string
@@ -14,53 +20,6 @@ interface ProductoAgricultor {
     imagen: string
     disponible: boolean
 }
-
-const productosIniciales: ProductoAgricultor[] = [
-    {
-        id: 1,
-        nombre: 'Tomate chonto',
-        descripcion: 'Tomate fresco seleccionado directamente del cultivo.',
-        categoria: 'Verduras',
-        precio: 3500,
-        unidad: 'kg',
-        cantidad: 20,
-        imagen: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?q=80&w=700&auto=format&fit=crop',
-        disponible: true,
-    },
-    {
-        id: 2,
-        nombre: 'Zanahoria',
-        descripcion: 'Zanahoria fresca y crujiente, cultivada con cuidado.',
-        categoria: 'Hortalizas',
-        precio: 2800,
-        unidad: 'kg',
-        cantidad: 15,
-        imagen: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?q=80&w=700&auto=format&fit=crop',
-        disponible: true,
-    },
-    {
-        id: 3,
-        nombre: 'Lechuga',
-        descripcion: 'Lechuga fresca y crujiente, cultivada con cuidado.',
-        categoria: 'Verduras',
-        precio: 2000,
-        unidad: 'unidad',
-        cantidad: 30,
-        imagen: 'https://images.pexels.com/photos/1352199/pexels-photo-1352199.jpeg?auto=compress&cs=tinysrgb&w=700',
-        disponible: false,
-    },
-    {
-        id: 4,
-        nombre: 'Papa',
-        descripcion: 'Papa fresca y de alta calidad, ideal para tus recetas.',
-        categoria: 'Tubérculos',
-        precio: 2500,
-        unidad: 'kg',
-        cantidad: 50,
-        imagen: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?q=80&w=700&auto=format&fit=crop',
-        disponible: true,
-    },
-]
 
 const formatoPrecio = (valor: number) =>
     valor.toLocaleString('es-CO', {
@@ -74,7 +33,24 @@ export default function AgricultorVista() {
     const { solicitudes, actualizarEstado } = useSolicitudes()
     const solicitudesPendientes = solicitudes.filter(
         (solicitud) => solicitud.estado === 'Pendiente')
-    const [productos, setProductos] = useState(productosIniciales)
+    const [productos, setProductos] = useState<ProductoAgricultor[]>([])
+    useEffect(() => {
+        if (!usuario) return
+
+        const productosGuardados = obtenerProductosPorProductor(usuario.id)
+
+        setProductos(productosGuardados.map((producto) => ({
+            id: producto.id,
+            nombre: producto.nombre,
+            descripcion: producto.descripcion,
+            categoria: producto.categoria,
+            precio: producto.precio,
+            unidad: producto.unidad,
+            cantidad: producto.cantidad,
+            imagen: producto.imagen || '',
+            disponible: producto.disponible,
+        })))
+    }, [usuario])
     const [mostrarFormulario, setMostrarFormulario] = useState(false)
     const [nombre, setNombre] = useState('')
     const [categoria, setCategoria] = useState('Verduras')
@@ -87,6 +63,7 @@ export default function AgricultorVista() {
     const [perfilNombre, setPerfilNombre] = useState(usuario?.nombre ?? '')
     const [perfilTelefono, setPerfilTelefono] = useState(usuario?.telefono ?? '')
     const [perfilUbicacion, setPerfilUbicacion] = useState(usuario?.ubicacion ?? '')
+    const [perfilDescripcion, setPerfilDescripcion] = useState(usuario?.descripcion ?? '')
     const [mensajePerfil, setMensajePerfil] = useState('')
 
     function seleccionarImagen(evento: ChangeEvent<HTMLInputElement>) {
@@ -118,33 +95,59 @@ export default function AgricultorVista() {
 
     const publicados = productos.filter((producto) => producto.disponible).length
 
-    function cambiarDisponibilidad(id: number) {
+    function cambiarDisponibilidad(id: string) {
+        const producto = productos.find((p) => p.id === id)
+        if (!producto) return
+
+        const nuevaDisponibilidad = !producto.disponible
+
+        actualizarProducto(id, {
+            disponible: nuevaDisponibilidad,
+        })
+
         setProductos((actuales) =>
-            actuales.map((producto) =>
-                producto.id === id
-                    ? { ...producto, disponible: !producto.disponible }
-                    : producto,
-            ),
+            actuales.map((p) =>
+                p.id === id
+                    ? { ...p, disponible: nuevaDisponibilidad }
+                    : p
+            )
         )
     }
 
     function publicarProducto(evento: FormEvent<HTMLFormElement>) {
         evento.preventDefault()
 
-        const nuevoProducto: ProductoAgricultor = {
-            id: Date.now(),
+        if (!usuario) return
+
+        const nuevoProducto = crearProducto({
+            productorId: usuario.id,
             nombre,
             descripcion,
-            categoria,
+            categoria: categoria as Categoria,
             precio: Number(precio),
-            unidad,
+            unidad: unidad as Unidad,
             cantidad: Number(cantidad),
             imagen: imagen || 'https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=700&auto=format&fit=crop',
             disponible: true,
-        }
+        })
 
-        setProductos((actuales) => [...actuales, nuevoProducto])
+        setProductos((actuales) => [
+            ...actuales,
+            {
+                id: nuevoProducto.id,
+                nombre: nuevoProducto.nombre,
+                descripcion: nuevoProducto.descripcion,
+                categoria: nuevoProducto.categoria,
+                precio: nuevoProducto.precio,
+                unidad: nuevoProducto.unidad,
+                cantidad: nuevoProducto.cantidad,
+                imagen: nuevoProducto.imagen || '',
+                disponible: nuevoProducto.disponible,
+            },
+        ])
+
         setNombre('')
+        setDescripcion('')
         setPrecio('')
         setCantidad('')
         setImagen('')
@@ -161,6 +164,7 @@ export default function AgricultorVista() {
                 nombre: perfilNombre,
                 telefono: perfilTelefono,
                 ubicacion: perfilUbicacion,
+                descripcion: perfilDescripcion,
             })
 
             setMensajePerfil('Perfil actualizado correctamente.')
@@ -584,6 +588,27 @@ export default function AgricultorVista() {
                                     type="text"
                                     value={perfilUbicacion}
                                     onChange={(e) => setPerfilUbicacion(e.target.value)}
+                                    className="mt-2 w-full rounded-lg border border-agri-borde p-3"
+                                />
+                            </label>
+
+                            <label className="text-sm font-medium text-agri-texto">
+                                Tipo de usuario
+                                <input
+                                    type="text"
+                                    value={usuario?.rol === 'productor' ? 'Productor' : 'Consumidor'}
+                                    disabled
+                                    className="mt-2 w-full rounded-lg border border-agri-borde bg-gray-100 p-3"
+                                />
+                            </label>
+
+                            <label className="text-sm font-medium text-agri-texto sm:col-span-2">
+                                Descripción personal
+                                <textarea
+                                    value={perfilDescripcion}
+                                    onChange={(e) => setPerfilDescripcion(e.target.value)}
+                                    placeholder="Cuéntales a los compradores sobre ti y tu actividad agrícola..."
+                                    rows={3}
                                     className="mt-2 w-full rounded-lg border border-agri-borde p-3"
                                 />
                             </label>
