@@ -206,7 +206,7 @@ export default function AgricultorVista() {
                         </p>
                         <p className="mt-3 text-4xl font-bold text-agri-verde">{solicitudes.length}</p>
                         <p className="mt-1 text-xs text-agri-texto-suave">
-                            Módulo de solicitudes pendiente
+                            Total de solicitudes de tus compradores
                         </p>
                     </article>
 
@@ -216,7 +216,7 @@ export default function AgricultorVista() {
                         </p>
                         <p className="mt-3 text-4xl font-bold text-agri-verde">{solicitudesPendientes.length}</p>
                         <p className="mt-1 text-xs text-agri-texto-suave">
-                            Módulo de solicitudes pendiente
+                            Requieren tu atención
                         </p>
                     </article>
 
