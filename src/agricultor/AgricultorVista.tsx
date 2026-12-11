@@ -1,6 +1,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from 'react'
 import { useAuth } from '../hooks/useAuth'
+import { useSolicitudes } from '../consumidor/hooks/useSolicitudes'
 
 interface ProductoAgricultor {
     id: number
@@ -70,7 +71,9 @@ const formatoPrecio = (valor: number) =>
 
 export default function AgricultorVista() {
     const { usuario } = useAuth()
-
+    const { solicitudes, actualizarEstado } = useSolicitudes()
+    const solicitudesPendientes = solicitudes.filter(
+        (solicitud) => solicitud.estado === 'Pendiente')
     const [productos, setProductos] = useState(productosIniciales)
     const [mostrarFormulario, setMostrarFormulario] = useState(false)
     const [nombre, setNombre] = useState('')
@@ -180,7 +183,7 @@ export default function AgricultorVista() {
                         <p className="text-sm text-agri-texto-suave">
                             Solicitudes recibidas
                         </p>
-                        <p className="mt-3 text-4xl font-bold text-agri-verde">0</p>
+                        <p className="mt-3 text-4xl font-bold text-agri-verde">{solicitudes.length}</p>
                         <p className="mt-1 text-xs text-agri-texto-suave">
                             Módulo de solicitudes pendiente
                         </p>
@@ -190,15 +193,102 @@ export default function AgricultorVista() {
                         <p className="text-sm text-agri-texto-suave">
                             Solicitudes pendientes
                         </p>
-                        <p className="mt-3 text-4xl font-bold text-agri-verde">0</p>
+                        <p className="mt-3 text-4xl font-bold text-agri-verde">{solicitudesPendientes.length}</p>
                         <p className="mt-1 text-xs text-agri-texto-suave">
                             Módulo de solicitudes pendiente
                         </p>
                     </article>
+
+                </section>
+
+                {/* Solicitudes recibidas */}
+                <section className="my-10">
+                    <div className="mb-6">
+                        <h2 className="text-xl font-bold text-agri-texto">
+                            Solicitudes recibidas
+                        </h2>
+                        <p className="mt-1 text-sm text-agri-texto-suave">
+                            Consulta y gestiona las solicitudes de los compradores.
+                        </p>
+                    </div>
+
+                    {solicitudes.length === 0 ? (
+                        <div className="rounded-2xl border border-agri-borde bg-white p-8 text-center">
+                            <p className="font-semibold text-agri-texto">
+                                Aún no tienes solicitudes
+                            </p>
+                            <p className="mt-2 text-sm text-agri-texto-suave">
+                                Cuando un comprador solicite tus productos, aparecerá aquí.
+                            </p>
+                        </div>
+                    ) : (
+                        <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+                            {solicitudes.map((solicitud) => (
+                                <article
+                                    key={solicitud.id}
+                                    className="rounded-2xl border border-agri-borde bg-white p-5 shadow-sm"
+                                >
+                                    <div className="flex items-start gap-4">
+                                        <img
+                                            src={solicitud.imagen}
+                                            alt={solicitud.producto}
+                                            className="h-20 w-20 rounded-xl object-cover"
+                                        />
+
+                                        <div className="min-w-0 flex-1">
+                                            <h3 className="font-bold text-agri-texto">
+                                                {solicitud.producto}
+                                            </h3>
+                                            <p className="mt-1 text-sm text-agri-texto-suave">
+                                                Comprador: {solicitud.comprador || 'Comprador'}
+                                            </p>
+                                            <p className="text-sm text-agri-texto-suave">
+                                                Cantidad: {solicitud.cantidad}
+                                            </p>
+                                            <p className="text-sm text-agri-texto-suave">
+                                                Fecha: {solicitud.fecha}
+                                            </p>
+                                        </div>
+                                    </div>
+
+                                    <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-agri-borde pt-4">
+                                        <span className={`rounded-full px-3 py-1 text-xs font-semibold ${solicitud.estado === 'Pendiente'
+                                                ? 'bg-amber-100 text-amber-800'
+                                                : solicitud.estado === 'Aceptada'
+                                                    ? 'bg-green-100 text-green-800'
+                                                    : 'bg-red-100 text-red-800'
+                                            }`}>
+                                            {solicitud.estado}
+                                        </span>
+
+                                        {solicitud.estado === 'Pendiente' && (
+                                            <div className="flex gap-2">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => actualizarEstado(solicitud.id, 'Aceptada')}
+                                                    className="rounded-lg bg-agri-verde px-4 py-2 text-sm font-semibold text-white hover:bg-green-800"
+                                                >
+                                                    Aceptar
+                                                </button>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => actualizarEstado(solicitud.id, 'Rechazada')}
+                                                    className="rounded-lg border border-red-300 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
+                                                >
+                                                    Rechazar
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
+                                </article>
+                            ))}
+                        </div>
+                    )}
                 </section>
 
                 {/* Listado de productos */}
                 <section>
+
                     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                         <div>
                             <h2 className="text-xl font-bold text-agri-texto">
@@ -372,7 +462,7 @@ export default function AgricultorVista() {
                                                 {producto.nombre}
                                             </h3>
                                             <p className="mt-2 text-sm text-agri-secundario">
-                                            {producto.descripcion}
+                                                {producto.descripcion}
                                             </p>
                                             <p className="mt-1 text-sm text-agri-texto-suave">
                                                 {producto.cantidad} {producto.unidad} disponibles
@@ -396,8 +486,8 @@ export default function AgricultorVista() {
                                                 aria-label={`Cambiar disponibilidad de ${producto.nombre}`}
                                                 onClick={() => cambiarDisponibilidad(producto.id)}
                                                 className={`relative h-6 w-11 rounded-full transition ${producto.disponible
-                                                        ? 'bg-agri-verde'
-                                                        : 'bg-gray-300'
+                                                    ? 'bg-agri-verde'
+                                                    : 'bg-gray-300'
                                                     }`}
                                             >
                                                 <span

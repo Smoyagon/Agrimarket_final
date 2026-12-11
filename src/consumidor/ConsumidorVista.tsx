@@ -62,8 +62,9 @@ export default function ConsumidorVista({ vista }: Props) {
       fecha: new Date().toLocaleDateString(),
       cantidad: `${cantidad} ${productoSeleccionado.unidad}`,
       productor: productoSeleccionado.productor,
-      ubicacion: productoSeleccionado.ubicacion,
+      ubicacion: productoSeleccionado.ubicacion,  
       estado: 'Pendiente',
+      comprador: usuario?.nombre || 'Comprador',
     }
     agregarSolicitud(nuevaSolicitud)
 
