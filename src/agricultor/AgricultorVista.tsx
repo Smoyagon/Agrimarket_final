@@ -337,10 +337,12 @@ export default function AgricultorVista() {
 
                                     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-agri-borde pt-4">
                                         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${solicitud.estado === 'Pendiente'
-                                            ? 'bg-amber-100 text-amber-800'
-                                            : solicitud.estado === 'Aceptada'
-                                                ? 'bg-green-100 text-green-800'
-                                                : 'bg-red-100 text-red-800'
+                                                ? 'bg-amber-100 text-amber-800'
+                                                : solicitud.estado === 'Aceptada'
+                                                    ? 'bg-green-100 text-green-800'
+                                                    : solicitud.estado === 'Cerrada'
+                                                        ? 'bg-gray-100 text-gray-700'
+                                                        : 'bg-red-100 text-red-800'
                                             }`}>
                                             {solicitud.estado}
                                         </span>
@@ -354,7 +356,7 @@ export default function AgricultorVista() {
                                                             actualizarEstado(solicitud.id, 'Aceptada')
                                                         }
                                                     }}
-                                                    className="rounded-lg bg-agri-verde px-4 py-2 text-sm font-semibold text-white hover:bg-green-800"
+                                                    className="rounded-lg bg-agri-verde px-4 py-2 text-sm font-semibold text-white"
                                                 >
                                                     Aceptar
                                                 </button>
@@ -365,11 +367,25 @@ export default function AgricultorVista() {
                                                             actualizarEstado(solicitud.id, 'Rechazada')
                                                         }
                                                     }}
-                                                    className="rounded-lg border border-red-300 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
+                                                    className="rounded-lg border border-red-300 px-4 py-2 text-sm font-semibold text-red-700"
                                                 >
                                                     Rechazar
                                                 </button>
                                             </div>
+                                        )}
+
+                                        {solicitud.estado === 'Aceptada' && (
+                                            <button
+                                                type="button"
+                                                onClick={() => {
+                                                    if (window.confirm('¿Confirmas que deseas cerrar esta solicitud?')) {
+                                                        actualizarEstado(solicitud.id, 'Cerrada')
+                                                    }
+                                                }}
+                                                className="rounded-lg border border-gray-400 px-4 py-2 text-sm font-semibold text-gray-700"
+                                            >
+                                                Cerrar solicitud
+                                            </button>
                                         )}
                                     </div>
                                 </article>
