@@ -11,7 +11,7 @@ export interface Producto {
   ubicacion: string;
   disponible: string;
   imagen: string;
-  categoria: string;
+  categoria: string; 
 }
 
 /** Lo que se puede modificar de un producto con un PATCH (por si el agricultor lo edita) */
@@ -27,6 +27,7 @@ export interface Solicitud {
   imagen: string;
   fecha: string;
   cantidad: string;
+  comprador: string;
   productor: string;
   ubicacion: string;
   // Usamos un tipo estricto para que solo acepte estos estados

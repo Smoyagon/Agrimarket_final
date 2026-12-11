@@ -18,7 +18,7 @@ import { Catalogo } from './components/Catalogo'
 import { DetalleProducto } from './components/DetalleProducto'
 import { SolicitudEnviada } from './components/SolicitudEnviada'
 import { MisSolicitudes } from './components/MisSolicitudes'
-import { productosIniciales } from './data/productosIniciales'
+import { obtenerProductos, obtenerUsuarios } from '../services/storage'
 import { useSolicitudes } from './hooks/useSolicitudes'
 import type { Producto, Solicitud } from './types/modelos'
 import './styles/consumidor.css'
@@ -32,6 +32,25 @@ interface Props {
 export default function ConsumidorVista({ vista }: Props) {
   const { usuario } = useAuth()
   const navegar = useNavigate()
+  const productosCatalogo = obtenerProductos()
+  .filter((producto) => producto.disponible)
+  .map((producto) => {
+    const productor = obtenerUsuarios().find(
+      (usuario) => usuario.id === producto.productorId
+    )
+
+    return {
+      id: producto.id,
+      nombre: producto.nombre,
+      precio: producto.precio,
+      unidad: producto.unidad,
+      productor: productor?.nombre || 'Productor',
+      ubicacion: productor?.ubicacion || 'No registrada',
+      disponible: `${producto.cantidad} ${producto.unidad} disponibles`,
+      imagen: producto.imagen || '',
+      categoria: producto.categoria,
+    }
+  })
 
   const [pantalla, setPantalla] = useState<Pantalla>(vista)
   const [productoSeleccionado, setProductoSeleccionado] = useState<Producto | null>(null)
@@ -62,8 +81,9 @@ export default function ConsumidorVista({ vista }: Props) {
       fecha: new Date().toLocaleDateString(),
       cantidad: `${cantidad} ${productoSeleccionado.unidad}`,
       productor: productoSeleccionado.productor,
-      ubicacion: productoSeleccionado.ubicacion,
+      ubicacion: productoSeleccionado.ubicacion,  
       estado: 'Pendiente',
+      comprador: usuario?.nombre || 'Comprador',
     }
     agregarSolicitud(nuevaSolicitud)
 
@@ -79,7 +99,7 @@ export default function ConsumidorVista({ vista }: Props) {
   return (
     <div className="vista-consumidor">
       {pantalla === 'catalogo' && (
-        <Catalogo productos={productosIniciales} alVerProducto={verProducto} />
+        <Catalogo productos={productosCatalogo} alVerProducto={verProducto} />
       )}
 
       {pantalla === 'detalle' && productoSeleccionado && (

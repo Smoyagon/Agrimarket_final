@@ -5,7 +5,7 @@ import type { Solicitud } from '../types/modelos';
 
 export function useSolicitudes() {
   // 1. Inicializador perezoso: lee del almacenamiento una sola vez
-  const [solicitudes, setSolicitudes] = useState<Solicitud[]>(() => 
+  const [solicitudes, setSolicitudes] = useState<Solicitud[]>(() =>
     leerSolicitudes(solicitudesIniciales)
   );
 
@@ -16,9 +16,19 @@ export function useSolicitudes() {
 
   // 3. Función para agregar una nueva solicitud (Igual al 'crear' de la profe)
   function agregarSolicitud(nuevaSolicitud: Solicitud) {
-    setSolicitudes((actuales) => [nuevaSolicitud, ...actuales]); 
+    setSolicitudes((actuales) => [nuevaSolicitud, ...actuales]);
+  }
+
+  function actualizarEstado(id: string, estado: Solicitud['estado']) {
+    setSolicitudes((actuales) =>
+      actuales.map((solicitud) =>
+        solicitud.id === id
+          ? { ...solicitud, estado }
+          : solicitud
+      )
+    );
   }
 
   // Retornamos todo lo que App.tsx necesita
-  return { solicitudes, agregarSolicitud };
-}
+  return { solicitudes, agregarSolicitud, actualizarEstado };
+} 
