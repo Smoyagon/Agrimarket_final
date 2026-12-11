@@ -70,7 +70,7 @@ const formatoPrecio = (valor: number) =>
     })
 
 export default function AgricultorVista() {
-    const { usuario } = useAuth()
+    const { usuario, actualizarPerfil } = useAuth()
     const { solicitudes, actualizarEstado } = useSolicitudes()
     const solicitudesPendientes = solicitudes.filter(
         (solicitud) => solicitud.estado === 'Pendiente')
@@ -83,6 +83,11 @@ export default function AgricultorVista() {
     const [unidad, setUnidad] = useState('kg')
     const [cantidad, setCantidad] = useState('')
     const [imagen, setImagen] = useState('')
+    const [mostrarPerfil, setMostrarPerfil] = useState(false)
+    const [perfilNombre, setPerfilNombre] = useState(usuario?.nombre ?? '')
+    const [perfilTelefono, setPerfilTelefono] = useState(usuario?.telefono ?? '')
+    const [perfilUbicacion, setPerfilUbicacion] = useState(usuario?.ubicacion ?? '')
+    const [mensajePerfil, setMensajePerfil] = useState('')
 
     function seleccionarImagen(evento: ChangeEvent<HTMLInputElement>) {
         const archivo = evento.target.files?.[0]
@@ -146,6 +151,22 @@ export default function AgricultorVista() {
         setCategoria('Verduras')
         setUnidad('kg')
         setMostrarFormulario(false)
+    }
+
+    const guardarPerfil = (e: FormEvent<HTMLFormElement>) => {
+        e.preventDefault()
+
+        try {
+            actualizarPerfil({
+                nombre: perfilNombre,
+                telefono: perfilTelefono,
+                ubicacion: perfilUbicacion,
+            })
+
+            setMensajePerfil('Perfil actualizado correctamente.')
+        } catch {
+            setMensajePerfil('No fue posible actualizar el perfil.')
+        }
     }
 
     return (
@@ -253,10 +274,10 @@ export default function AgricultorVista() {
 
                                     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-agri-borde pt-4">
                                         <span className={`rounded-full px-3 py-1 text-xs font-semibold ${solicitud.estado === 'Pendiente'
-                                                ? 'bg-amber-100 text-amber-800'
-                                                : solicitud.estado === 'Aceptada'
-                                                    ? 'bg-green-100 text-green-800'
-                                                    : 'bg-red-100 text-red-800'
+                                            ? 'bg-amber-100 text-amber-800'
+                                            : solicitud.estado === 'Aceptada'
+                                                ? 'bg-green-100 text-green-800'
+                                                : 'bg-red-100 text-red-800'
                                             }`}>
                                             {solicitud.estado}
                                         </span>
@@ -505,6 +526,92 @@ export default function AgricultorVista() {
                         ))}
                     </div>
                 </section>
+
+                <section className="mt-8 rounded-2xl border border-agri-borde bg-white p-6">
+                    <div className="flex items-center justify-between">
+                        <div>
+                            <h2 className="text-xl font-bold text-agri-texto">Mi perfil</h2>
+                            <p className="mt-1 text-sm text-agri-secundario">
+                                Consulta y actualiza tu información personal.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={() => setMostrarPerfil(!mostrarPerfil)}
+                            className="rounded-lg bg-agri-verde px-4 py-2 text-sm font-semibold text-white"
+                        >
+                            {mostrarPerfil ? 'Cerrar' : 'Editar perfil'}
+                        </button>
+                    </div>
+
+                    {mostrarPerfil && (
+                        <form onSubmit={guardarPerfil} className="mt-6 grid gap-4 sm:grid-cols-2">
+                            <label className="text-sm font-medium text-agri-texto">
+                                Nombre completo
+                                <input
+                                    type="text"
+                                    value={perfilNombre}
+                                    onChange={(e) => setPerfilNombre(e.target.value)}
+                                    required
+                                    className="mt-2 w-full rounded-lg border border-agri-borde p-3"
+                                />
+                            </label>
+
+                            <label className="text-sm font-medium text-agri-texto">
+                                Correo electrónico
+                                <input
+                                    type="email"
+                                    value={usuario?.email ?? ''}
+                                    disabled
+                                    className="mt-2 w-full rounded-lg border border-agri-borde bg-gray-100 p-3"
+                                />
+                            </label>
+
+                            <label className="text-sm font-medium text-agri-texto">
+                                Teléfono
+                                <input
+                                    type="tel"
+                                    value={perfilTelefono}
+                                    onChange={(e) => setPerfilTelefono(e.target.value)}
+                                    className="mt-2 w-full rounded-lg border border-agri-borde p-3"
+                                />
+                            </label>
+
+                            <label className="text-sm font-medium text-agri-texto">
+                                Ubicación
+                                <input
+                                    type="text"
+                                    value={perfilUbicacion}
+                                    onChange={(e) => setPerfilUbicacion(e.target.value)}
+                                    className="mt-2 w-full rounded-lg border border-agri-borde p-3"
+                                />
+                            </label>
+
+                            <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
+                                <button
+                                    type="submit"
+                                    className="rounded-lg bg-agri-verde px-5 py-2.5 font-semibold text-white"
+                                >
+                                    Guardar cambios
+                                </button>
+
+                                <button
+                                    type="button"
+                                    onClick={() => setMostrarPerfil(false)}
+                                    className="rounded-lg border border-agri-borde px-5 py-2.5 font-semibold text-agri-texto"
+                                >
+                                    Cancelar
+                                </button>
+
+                                {mensajePerfil && (
+                                    <p className="text-sm text-agri-verde">{mensajePerfil}</p>
+                                )}
+                            </div>
+                        </form>
+                    )}
+                </section>
+
             </div>
         </main>
     )

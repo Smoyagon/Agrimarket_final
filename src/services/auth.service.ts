@@ -12,6 +12,7 @@
 
 import type { Rol, User } from '../types'
 import {
+  actualizarUsuario,
   buscarUsuarioPorEmail,
   cerrarSesion,
   crearUsuario,
@@ -98,4 +99,17 @@ export function getSesion(): UsuarioSesion | null {
     return null
   }
   return sinPassword(usuario)
+}
+
+export function actualizarDatosPerfil(
+  id: string,
+  cambios: Partial<Pick<User, 'nombre' | 'telefono' | 'ubicacion'>>
+): UsuarioSesion {
+  const actualizado = actualizarUsuario(id, cambios)
+
+  if (!actualizado) {
+    throw new Error('No se pudo actualizar el perfil.')
+  }
+
+  return sinPassword(actualizado)
 }

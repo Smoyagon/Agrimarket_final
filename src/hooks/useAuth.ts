@@ -23,6 +23,7 @@ import type {
   UsuarioSesion,
 } from '../services/auth.service'
 import {
+  actualizarDatosPerfil,
   getSesion,
   login,
   logout,
@@ -31,6 +32,7 @@ import {
 
 /** Valor que expone el contexto de autenticación. */
 interface ContextoAuth {
+
   /** Usuario con sesión activa (sin password), o null si no hay sesión. */
   usuario: UsuarioSesion | null
   /** true mientras se restaura la sesión (reservado para una futura API asíncrona). */
@@ -45,6 +47,8 @@ interface ContextoAuth {
    * Lanza Error con mensaje en español si el correo ya está registrado.
    */
   registrarse: (datos: DatosRegistro) => UsuarioSesion
+
+  actualizarPerfil: (cambios: Partial<Pick<UsuarioSesion, 'nombre' | 'telefono' | 'ubicacion'>>) => UsuarioSesion
   /** Cierra la sesión y limpia el estado. */
   cerrarSesion: () => void
 }
@@ -80,12 +84,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUsuario(null)
   }
 
+  const actualizarPerfil = (
+    cambios: Partial<Pick<UsuarioSesion, 'nombre' | 'telefono' | 'ubicacion'>>
+  ) => {
+    if (!usuario) throw new Error('No hay una sesión activa.')
+
+    const actualizado = actualizarDatosPerfil(usuario.id, cambios)
+    setUsuario(actualizado)
+    return actualizado
+  }
+
   const valor: ContextoAuth = {
     usuario,
     cargando,
     iniciarSesion,
     registrarse,
     cerrarSesion,
+    actualizarPerfil,
   }
 
   return createElement(AuthContext.Provider, { value: valor }, children)
