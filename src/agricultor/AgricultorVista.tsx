@@ -32,8 +32,12 @@ const formatoPrecio = (valor: number) =>
 export default function AgricultorVista() {
     const { usuario, actualizarPerfil } = useAuth()
     const { solicitudes, actualizarEstado } = useSolicitudes()
-    const solicitudesPendientes = solicitudes.filter(
-        (solicitud) => solicitud.estado === 'Pendiente')
+    const solicitudesDelAgricultor = solicitudes.filter(
+        (solicitud) => solicitud.productor === usuario?.nombre
+    )
+    const solicitudesPendientes = solicitudesDelAgricultor.filter(
+        (solicitud) => solicitud.estado === 'Pendiente'
+    )
     const [productos, setProductos] = useState<ProductoAgricultor[]>([])
     useEffect(() => {
         if (!usuario) return
@@ -95,7 +99,7 @@ export default function AgricultorVista() {
         lector.readAsDataURL(archivo)
     }
 
-    const publicados = productos.filter((producto) => producto.disponible).length
+    const publicados = productos.length
 
     function cambiarDisponibilidad(id: string) {
         const producto = productos.find((p) => p.id === id)
@@ -148,6 +152,11 @@ export default function AgricultorVista() {
         evento.preventDefault()
 
         if (!usuario) return
+
+        if (!imagen) {
+            alert('Debes seleccionar una fotografía del producto.')
+            return
+        }
 
         const datos = {
             nombre,
@@ -298,7 +307,7 @@ export default function AgricultorVista() {
                         </div>
                     ) : (
                         <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
-                            {solicitudes.map((solicitud) => (
+                            {solicitudesDelAgricultor.map((solicitud) => (
                                 <article
                                     key={solicitud.id}
                                     className="rounded-2xl border border-agri-borde bg-white p-5 shadow-sm"
@@ -340,14 +349,22 @@ export default function AgricultorVista() {
                                             <div className="flex gap-2">
                                                 <button
                                                     type="button"
-                                                    onClick={() => actualizarEstado(solicitud.id, 'Aceptada')}
+                                                    onClick={() => {
+                                                        if (window.confirm('¿Confirmas que deseas aceptar esta solicitud?')) {
+                                                            actualizarEstado(solicitud.id, 'Aceptada')
+                                                        }
+                                                    }}
                                                     className="rounded-lg bg-agri-verde px-4 py-2 text-sm font-semibold text-white hover:bg-green-800"
                                                 >
                                                     Aceptar
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    onClick={() => actualizarEstado(solicitud.id, 'Rechazada')}
+                                                    onClick={() => {
+                                                        if (window.confirm('¿Confirmas que deseas rechazar esta solicitud?')) {
+                                                            actualizarEstado(solicitud.id, 'Rechazada')
+                                                        }
+                                                    }}
                                                     className="rounded-lg border border-red-300 px-4 py-2 text-sm font-semibold text-red-700 hover:bg-red-50"
                                                 >
                                                     Rechazar
